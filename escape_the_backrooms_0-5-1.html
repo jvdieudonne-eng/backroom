@@ -943,13 +943,13 @@ function animAvatar(a,dt,t,dx,dz,run,yaw){const u=a.userData,dd=Math.hypot(dx,dz
  lg[2].rotation.x=ab+s1*la*.75;lg[3].rotation.x=ab+s2*la*.75;
  lg[2].rotation.z=.05+(.06+.2*r)*b+Math.sin(u.ph)*.04*b+br*.015*idle;
  lg[3].rotation.z=-.05-(.06+.2*r)*b-Math.sin(u.ph)*.04*b-br*.015*idle;
- const kA=(.5+.6*r)*b,eA=(.35+.5*r)*b;
+ const kA=(.7+.5*r)*b,eA=(.5+.45*r)*b;
  u.kn[0].rotation.x=kA*(.55+.45*Math.sin(u.ph-2.2));
  u.kn[1].rotation.x=kA*(.55+.45*Math.sin(u.ph+3.14-2.2));
- u.el[0].rotation.x=-(eA*(.5+.5*Math.sin(u.ph-.4))+(1-b)*.14+br*.015*idle);
- u.el[1].rotation.x=-(eA*(.5+.5*Math.sin(u.ph+3.14-.4))+(1-b)*.14+br*.015*idle);
+ u.el[0].rotation.x=-(eA*(.55+.45*Math.sin(u.ph-.4))+(1-b)*.16+br*.02*idle);
+ u.el[1].rotation.x=-(eA*(.55+.45*Math.sin(u.ph+3.14-.4))+(1-b)*.16+br*.02*idle);
  a.position.y=c*(.03+.05*r)*b+br*.012*idle;
- a.rotation.x=r*.1*b;a.rotation.z=s1*.03*b}
+ a.rotation.x=(.045+.09*r)*b;a.rotation.z=s1*.03*b}
 function die(){if(hid)unhide();if(!net){end(false);return}if(dead>0)return;dead=5;SFX.end(false);if(SCR())scare(lvl,null,1);say('Il vous a eu… réapparition dans 5 s')}
 function win(){net&&net.emit('win',{});end(true)}
 function joinNet(){return new Promise(res=>{
