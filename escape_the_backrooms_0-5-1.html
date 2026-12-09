@@ -911,21 +911,25 @@ function avatar(){const g=new THREE.Group();
  const lens2=[-1,1].map(s=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),lens);l.scale.set(1,1.1,.5);l.position.set(s*.065,1.79,.3);return l});
  const filt=[-1,1].map(s=>{const f=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.07,12),gy);b.rotation.x=Math.PI/2;const r2=new THREE.Mesh(new THREE.TorusGeometry(.045,.008,6,12),k);r2.position.z=.04;f.add(b,r2);f.position.set(s*.115,1.68,.28);return f});
  const port=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.05,10),k);port.rotation.x=Math.PI/2;port.position.set(0,1.67,.335);
- const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.37,1.55,0);const u=new THREE.Mesh(new THREE.CylinderGeometry(.095,.08,.62,12),y);u.position.y=-.31;const cf=new THREE.Mesh(new THREE.TorusGeometry(.078,.025,6,14),yd);cf.rotation.x=Math.PI/2;cf.position.y=-.62;
-  const pl=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),k);pl.scale.set(1,1.25,.75);pl.position.y=-.7;a.add(u,cf,pl);for(let f=-1.5;f<=1.5;f++){const fi=new THREE.Mesh(new THREE.BoxGeometry(.022,.09,.025),k);fi.position.set(f*.028,-.8,0);a.add(fi)}
-  const th=new THREE.Mesh(new THREE.CylinderGeometry(.018,.016,.07,6),k);th.position.set(-s*.07,-.72,.03);th.rotation.z=s*.7;a.add(th);a.rotation.x=-.2;a.rotation.z=s*.05;return a});
- const legs=[-1,1].map(s=>{const l=new THREE.Group();l.position.set(s*.15,.9,0);const th=new THREE.Mesh(new THREE.CylinderGeometry(.125,.105,.46,12),y);th.position.y=-.23;const kn=new THREE.Mesh(new THREE.SphereGeometry(.105,10,8),y);kn.position.y=-.47;const sn=new THREE.Mesh(new THREE.CylinderGeometry(.1,.09,.36,12),y);sn.position.y=-.64;
-  const bt=new THREE.Mesh(new THREE.CylinderGeometry(.1,.108,.34,12),rub);bt.position.y=-.67;const cf=new THREE.Mesh(new THREE.TorusGeometry(.105,.03,6,14),yd);cf.rotation.x=Math.PI/2;cf.position.y=-.52;
-  const ft=new THREE.Mesh(new THREE.BoxGeometry(.17,.09,.3),rub);ft.position.set(0,-.82,.07);const toe=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),rub);toe.scale.set(1,.6,1);toe.position.set(0,-.82,.2);l.add(th,kn,sn,bt,cf,ft,toe);return l});
+ const KE=[null,null],EE=[null,null];
+ const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.37,1.55,0);const u=new THREE.Mesh(new THREE.CylinderGeometry(.095,.08,.62,12),y);u.position.y=-.31;
+  const e=new THREE.Group();e.position.y=-.64;const cf=new THREE.Mesh(new THREE.TorusGeometry(.078,.025,6,14),yd);cf.rotation.x=Math.PI/2;const fa=new THREE.Mesh(new THREE.CylinderGeometry(.082,.074,.2,10),y);fa.position.y=-.1;
+  const pl=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),k);pl.scale.set(1,1.25,.75);pl.position.y=-.23;for(let f=-1.5;f<=1.5;f++){const fi=new THREE.Mesh(new THREE.BoxGeometry(.022,.09,.025),k);fi.position.set(f*.028,-.32,0);e.add(fi)}
+  const th=new THREE.Mesh(new THREE.CylinderGeometry(.018,.016,.07,6),k);th.position.set(-s*.07,-.25,.03);th.rotation.z=s*.7;e.add(cf,fa,pl,th);a.add(u,e);a.rotation.x=-.2;a.rotation.z=s*.05;EE[s>0?0:1]=e;return a});
+ const legs=[-1,1].map(s=>{const l=new THREE.Group();l.position.set(s*.15,.9,0);const th=new THREE.Mesh(new THREE.CylinderGeometry(.125,.105,.46,12),y);th.position.y=-.23;
+  const kn=new THREE.Group();kn.position.y=-.47;const kc=new THREE.Mesh(new THREE.SphereGeometry(.105,10,8),y);const sn=new THREE.Mesh(new THREE.CylinderGeometry(.1,.09,.36,12),y);sn.position.y=-.17;
+  const bt=new THREE.Mesh(new THREE.CylinderGeometry(.1,.108,.34,12),rub);bt.position.y=-.2;const cf=new THREE.Mesh(new THREE.TorusGeometry(.105,.03,6,14),yd);cf.rotation.x=Math.PI/2;cf.position.y=-.05;
+  const ft=new THREE.Mesh(new THREE.BoxGeometry(.17,.09,.3),rub);ft.position.set(0,-.35,.07);const toe=new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),rub);toe.scale.set(1,.6,1);toe.position.set(0,-.35,.2);kn.add(kc,sn,bt,cf,ft,toe);l.add(th,kn);KE[s<0?0:1]=kn;return l});
  g.add(tor,bz,hp,belt,buckle,pouch,flap,...sh,col,hood,peak,ring,mk,...lens2,...filt,port,...arms,...legs);
  const spc=cv(64,64,(c,w,h)=>{c.strokeStyle='#9be8a8';c.lineWidth=5;c.lineCap='round';[14,24,34].forEach((r,i)=>{c.globalAlpha=1-i*.25;c.beginPath();c.arc(8,32,r,-.9,.9);c.stroke()});c.globalAlpha=1;c.fillStyle='#9be8a8';c.beginPath();c.arc(10,32,6,0,7);c.fill()});
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:spc,depthTest:false,transparent:true}));sp.scale.set(.5,.5,1);sp.position.y=2.3;sp.visible=false;sp.renderOrder=998;g.add(sp);
  const bg=new THREE.ConeGeometry(1.5,8,18,1,true);bg.rotateX(-Math.PI/2);bg.translate(0,0,4);
  const beam=new THREE.Mesh(bg,new THREE.MeshBasicMaterial({color:0xfff2c0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));beam.position.set(0,1.42,.28);beam.visible=false;g.add(beam);
- g.rotation.order='YXZ';g.userData={lg:[legs[0],legs[1],arms[1],arms[0]],px:null,pz:null,ph:0,bl:0,rn:0,dr:1,sp,beam};return g}
+ g.rotation.order='YXZ';g.userData={lg:[legs[0],legs[1],arms[1],arms[0]],kn:KE,el:EE,px:null,pz:null,ph:0,bl:0,rn:0,dr:1,sp,beam};return g}
 // Animation naturelle du personnage : cycle piloté par la vitesse réelle, fondus progres-
-// sifs marche/course/arrêt, bras en opposition de phase, rebond et inclinaison du corps,
-// respiration à l'arrêt. Marche arrière : le cycle est inversé au lieu d'un moonwalk.
+// sifs marche/course/arrêt, bras en opposition de phase, genoux et coudes articulés (flexion
+// décalée par rapport à la hanche/l'épaule, comme un vrai pas), rebond et inclinaison du
+// corps, respiration à l'arrêt. Marche arrière : le cycle est inversé au lieu d'un moonwalk.
 function animAvatar(a,dt,t,dx,dz,run,yaw){const u=a.userData,dd=Math.hypot(dx,dz),dt2=Math.max(dt,.001),spd=Math.min(8,dd/dt2);
  const tg=dd>2e-4?Math.min(1,spd/2.4):0;u.bl+=(tg-u.bl)*Math.min(1,dt*7);
  u.rn+=((run&&spd>3.4?1:0)-u.rn)*Math.min(1,dt*5);
@@ -939,6 +943,11 @@ function animAvatar(a,dt,t,dx,dz,run,yaw){const u=a.userData,dd=Math.hypot(dx,dz
  lg[2].rotation.x=ab+s1*la*.75;lg[3].rotation.x=ab+s2*la*.75;
  lg[2].rotation.z=.05+(.06+.2*r)*b+Math.sin(u.ph)*.04*b+br*.015*idle;
  lg[3].rotation.z=-.05-(.06+.2*r)*b-Math.sin(u.ph)*.04*b-br*.015*idle;
+ const kA=(.5+.6*r)*b,eA=(.35+.5*r)*b;
+ u.kn[0].rotation.x=kA*(.55+.45*Math.sin(u.ph-2.2));
+ u.kn[1].rotation.x=kA*(.55+.45*Math.sin(u.ph+3.14-2.2));
+ u.el[0].rotation.x=-(eA*(.5+.5*Math.sin(u.ph-.4))+(1-b)*.14+br*.015*idle);
+ u.el[1].rotation.x=-(eA*(.5+.5*Math.sin(u.ph+3.14-.4))+(1-b)*.14+br*.015*idle);
  a.position.y=c*(.03+.05*r)*b+br*.012*idle;
  a.rotation.x=r*.1*b;a.rotation.z=s1*.03*b}
 function die(){if(hid)unhide();if(!net){end(false);return}if(dead>0)return;dead=5;SFX.end(false);if(SCR())scare(lvl,null,1);say('Il vous a eu… réapparition dans 5 s')}
